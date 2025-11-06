@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Agendar (código: {{ token.code }})</h2>
+<div class="modules">
+  <div id="mod-filme" class="module {% if token.module=='filme_fino' %}selected{% endif %}">📟 Filme Fino</div>
+  <div id="mod-comum" class="module {% if token.module=='analise_comum' %}selected{% endif %}">📊 Análise Comum</div>
+  <div id="mod-forno" class="module {% if token.module=='analise_forno' %}selected{% endif %}">🔥 Análise com Forno</div>
+</div>
+<form method="post">
+  <div class="row">
+    <div class="col-6"><label>Nome</label><input name="name" required></div>
+    <div class="col-6"><label>Sobrenome</label><input name="surname" required></div>
+    <div class="col-6"><label>E-mail</label><input type="email" name="email" required></div>
+    <div class="col-6"><label>Origem (FEG / USP / OUTROS)</label><input name="origin" required></div>
+    <div class="col-12"><label>Título da solicitação</label><input name="title" required></div>
+    <div class="col-6"><label>Orientador / Supervisor</label><input name="advisor"></div>
+    <div class="col-6"><label>Quantidade e tipo de amostras</label><input name="samples"></div>
+    <div class="col-6"><label>Início</label><input type="datetime-local" name="start" required></div>
+    <div class="col-6"><label>Fim</label><input type="datetime-local" name="end" required></div>
+  </div>
+  <div class="row"><div class="col-12"><button class="btn">Confirmar agendamento</button></div></div>
+</form>
+{% endblock %}

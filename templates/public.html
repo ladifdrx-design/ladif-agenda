@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block head_extra %}
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+{% endblock %}
+{% block content %}
+<h2>Agendamento de Análise</h2>
+<div class="token-box">
+  <form method="get" action="{{ url_for('book_redirect') }}">
+    <label>Digite seu código de acesso:</label>
+    <div class="row">
+      <div class="col-6"><input name="code" placeholder="Ex: 8FH29KD3" required></div>
+      <div class="col-4"><button class="btn">Validar Token</button></div>
+    </div>
+  </form>
+</div>
+<div class="notice">
+Disponibilidade: <strong>quarta, quinta e sexta – 13:00 às 17:00</strong>. 
+Quarta/Quinta: <strong>apenas FEG</strong>. Sexta: <strong>demais origens</strong>.
+Módulo atual: <strong>{{ module_label }}</strong> ({{ module_months }} meses a partir de {{ start_date }}).
+</div>
+<h3>Calendário</h3><div id="calendar"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var calendarEl = document.getElementById('calendar');
+  var calendar = new FullCalendar.Calendar(calendarEl, {
+    initialView: 'dayGridMonth',
+    events: '{{ url_for('api_events') }}',
+    headerToolbar: { left: 'prev,next today', center: 'title', right: 'dayGridMonth,timeGridWeek' },
+  });
+  calendar.render();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Painel Administrativo</h2>
+<h3>Gerar código</h3>
+<form method="post" action="{{ url_for('admin_create_token') }}" class="row">
+  <div class="col-6"><label>Email do solicitante</label><input name="email" placeholder="ex: ladif@unesp.br"></div>
+  <div class="col-4"><label>Origem permitida</label><input name="origin_allowed" placeholder="FEG ou ANY"></div>
+  <div class="col-12"><button class="btn">Gerar Token</button></div>
+</form>
+<h3>Tokens</h3>
+<table class="table">
+  <tr><th>Código</th><th>Email</th><th>Vence</th><th>Usos</th><th>Origem</th></tr>
+  {% for t in tokens %}
+  <tr><td>{{ t.code }}</td><td>{{ t.email }}</td><td>{{ t.expires_at }}</td><td>{{ t.used }}/2</td><td>{{ t.origin_allowed }}</td></tr>
+  {% endfor %}
+</table>
+<h3>Exceções de disponibilidade</h3>
+<form method="post" action="{{ url_for('admin_add_exception') }}" class="row">
+  <div class="col-4"><label>Data</label><input type="date" name="date" required></div>
+  <div class="col-4"><label>Tipo</label><select name="type"><option value="blocked">Bloquear</option><option value="extra">Tornar disponível</option></select></div>
+  <div class="col-4"><label>Nota</label><input name="note"></div>
+  <div class="col-12"><button class="btn">Adicionar</button></div>
+</form>
+<table class="table">
+<tr><th>Data</th><th>Tipo</th><th>Nota</th></tr>
+{% for e in exceptions %}
+<tr><td>{{ e.date }}</td><td>{{ e.type }}</td><td>{{ e.note }}</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

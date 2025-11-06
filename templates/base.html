@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title or 'LADIF Agenda' }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+{% block head_extra %}{% endblock %}
+</head><body>
+<header>
+  <img src="{{ url_for('static', filename='LADIF.png') }}" alt="LADIF" style="height:56px">
+  <div class="titulo">
+    <div><strong>LADIF – Laboratório de Difratometria de Raios-X</strong></div>
+    <div>FEG · UNESP Guaratinguetá</div>
+    <div class="badge">Agenda inicia em {{ start_date }}</div>
+  </div>
+  <img src="{{ url_for('static', filename='FEG.png') }}" alt="FEG" style="height:56px">
+</header>
+<div class="container">
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for cat,msg in messages %}
+<div class="notice">{{ msg }}</div>
+{% endfor %}{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</div>
+<footer>LADIF · FEG/UNESP Guaratinguetá · © 2026</footer>
+</body></html>

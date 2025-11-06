@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>✅ Agendamento Confirmado</h2>
+<div class="notice">
+  <p><strong>Nome:</strong> {{ ev.name }} {{ ev.surname }}</p>
+  <p><strong>Origem:</strong> {{ ev.origin }}</p>
+  <p><strong>Título:</strong> {{ ev.title }}</p>
+  <p><strong>Data/Hora:</strong> {{ ev.start }} → {{ ev.end }}</p>
+  <p><strong>Módulo:</strong> {{ ev.module }}</p>
+</div>
+<p class="center">
+  <a class="btn" href="{{ gcal_link }}" target="_blank">📅 Adicionar ao Google Agenda</a>
+  <a class="btn btn-secondary" href="{{ url_for('public_index') }}">Voltar ao início</a>
+</p>
+{% endblock %}

@@ -1,0 +1,19 @@
+
+:root{--azul-escuro:#002855;--azul-medio:#014F86;--azul-claro:#89C2D9;--azul-pastel:#CAF0F8;--cinza-medio:#6C757D;--cinza-claro:#F0F4F8;--branco:#FFFFFF}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cinza-claro);color:var(--azul-escuro)}
+header{background:linear-gradient(90deg,var(--azul-escuro),var(--azul-medio));color:#fff;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid var(--azul-claro)}
+header .titulo{text-align:right;line-height:1.25}.container{max-width:1000px;margin:24px auto;background:#fff;border-radius:12px;padding:24px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.token-box{background:var(--azul-pastel);border:1px solid var(--azul-claro);padding:16px;border-radius:10px;margin-bottom:18px}
+input,select,button,textarea{font-size:16px}
+input[type=text],input[type=email],input[type=datetime-local],select,textarea{width:100%;padding:10px;border:1px solid var(--azul-claro);border-radius:8px;margin:6px 0}
+.row{display:flex;gap:16px;flex-wrap:wrap}.col-4{flex:0 0 calc(33.333% - 10.7px)}.col-6{flex:0 0 calc(50% - 8px)}.col-12{flex:0 0 100%}
+.btn{border:none;border-radius:8px;padding:10px 16px;background:var(--azul-medio);color:#fff;cursor:pointer}.btn:hover{background:var(--azul-escuro)}
+.btn-secondary{background:#6c757d}.btn-secondary:hover{background:#585f66}
+.modules{display:flex;gap:14px;margin:12px 0}.module{flex:1;padding:16px;border-radius:12px;text-align:center;font-weight:bold;color:#fff;cursor:pointer;transition:.2s}
+.module:hover{transform:scale(1.02)}.module.selected{outline:3px solid var(--azul-escuro)}
+#mod-filme{background:linear-gradient(180deg,#CAF0F8,#89C2D9);color:#002855;border:2px solid #89C2D9}
+#mod-comum{background:linear-gradient(180deg,#0A84C6,#005F99)}#mod-forno{background:linear-gradient(180deg,#ADB5BD,#6C757D)}
+.notice{padding:10px 12px;background:#f8fbff;border:1px dashed var(--azul-claro);border-radius:8px;margin-bottom:12px}
+footer{text-align:center;color:var(--cinza-medio);padding:18px}
+.table{width:100%;border-collapse:collapse;margin-top:10px}.table th,.table td{padding:8px 10px;border-bottom:1px solid #e9ecef}
+.badge{display:inline-block;padding:2px 8px;border-radius:40px;background:#e9f3ff;color:#014F86;font-size:12px}
